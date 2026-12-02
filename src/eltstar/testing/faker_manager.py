@@ -18,15 +18,18 @@ class FakerManager:
     def __init__(self, faker: Faker | None = None) -> None:
         self.faker = Faker() if faker is None else faker
         self.primary_key_generation_registry: dict[str, set] = {}
-        self.non_key_generation_registry: dict[str, set] = {}
+        self.non_primary_key_generation_registry: dict[str, set] = {}
 
     def register_faker_type(self, faker_type: "FakerType") -> "FakerManager":
         """aigen_start
         Register a FakerType's generation pool in the manager if it has a generation_id.
         aigen_end"""
-        if faker_type.generation_id is not None and faker_type.generation_id not in self.non_key_generation_registry:
+        if (
+            faker_type.generation_id is not None
+            and faker_type.generation_id not in self.non_primary_key_generation_registry
+        ):
             # TODO: check proper typing! (V1)
-            self.non_key_generation_registry[faker_type.generation_id] = set()  # type: ignore
+            self.non_primary_key_generation_registry[faker_type.generation_id] = set()  # type: ignore
         return self
 
     def generate(self, table: Table, engine: Engine, n_values: int = 100) -> DataFrameWrapper:
@@ -49,9 +52,9 @@ class FakerManager:
                 result[column] = [faker_type(faker_=self.faker) for _ in range(n_values)]
                 continue
 
-            if faker_type.generation_id not in self.non_key_generation_registry:
-                self.non_key_generation_registry[faker_type.generation_id] = set()
-            current_set = self.non_key_generation_registry[faker_type.generation_id]
+            if faker_type.generation_id not in self.non_primary_key_generation_registry:
+                self.non_primary_key_generation_registry[faker_type.generation_id] = set()
+            current_set = self.non_primary_key_generation_registry[faker_type.generation_id]
             while len(current_set) < n_values:
                 current_set.add(faker_type(faker_=self.faker.unique))
 
