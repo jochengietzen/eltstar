@@ -19,6 +19,7 @@ The schema is used to define the structure of your data. It contains the name of
     - TODO: Build minimal exmaple for cron job! (V1)
     - TODO: Make sure, that primary key generates the most values in the FakerManager generation! (V1)
     - TODO: Provide Tests for Core libraries
+    - TODO: CoAuthor Commits
     - TODO: Release Process! (V1)
         Process:
             - Only release from main
@@ -27,7 +28,6 @@ The schema is used to define the structure of your data. It contains the name of
                 => Remove Squash merge and always use fast-forward merges
                     - Enforce conventional commits for messages
                     - Restrict number of commits per branch
-    - TODO: CoAuthor Commits
 
     - TODO: Cookicutter Templates! (V2)
     - TODO: Add SchemaStruct Class! (V2)
@@ -59,11 +59,10 @@ The schema is used to define the structure of your data. It contains the name of
 # Adding examples
 
 ```
-export EXAMPLE_NAME=<example_name>
+export EXAMPLE_NAME=eltstar_faker_example
 cd examples
 mkdir $EXAMPLE_NAME
 uv init --package --name $EXAMPLE_NAME --directory /workspace/examples/$EXAMPLE_NAME
-just create_missing_sub_venvs
 cd $EXAMPLE_NAME
 uv add --active eltstar
 ```

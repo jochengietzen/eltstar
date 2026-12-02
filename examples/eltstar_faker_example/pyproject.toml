@@ -1,0 +1,26 @@
+[project]
+name = "eltstar-faker-example"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Jochen Gietzen", email = "jochen.gietzen@gmail.com" },
+    { name = "Tim Bossenmaier", email = "bossenti@posteo.de" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "eltstar",
+    "eltstar-engine-polars",
+    "polars>=1.40.1",
+]
+
+[project.scripts]
+eltstar-faker-example = "eltstar_faker_example:main"
+
+[build-system]
+requires = ["uv_build>=0.8.12,<0.9.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+eltstar = { workspace = true }
+eltstar-engine-polars = { workspace = true }
